@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MINED 2026</title>
+<meta name="claude:search" content="Widget mediano azul marino con el avance de los paquetes escolares MINED 2026: barra de avance hacia la meta de 840,000, paquetes terminados y entregados en cifras grandes, el último lote de producción y la hora de actualización. Se toca para abrir el tablero completo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1f45;--card:#0f2a5c;--ink:#f3f6fc;--mute:#a9b8d6;--bar:#21407a;--fill:#5fb3ff;--warn:#ffcf5c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.35 "Nunito Sans",system-ui,sans-serif}
+body{display:grid;place-items:center;padding:12px}
+a.w{display:flex;flex-direction:column;gap:10px;width:min(100%,360px);aspect-ratio:2.1/1;min-height:168px;padding:14px 16px;border-radius:22px;background:var(--card);color:inherit;text-decoration:none;box-shadow:0 8px 24px #0006}
+a.w:focus-visible{outline:3px solid var(--fill);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h1{margin:0;font-size:15px;font-weight:900;letter-spacing:.01em}
+.pct{font-weight:900;font-size:15px;color:var(--fill)}
+.bar{height:8px;border-radius:8px;background:var(--bar);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--fill);border-radius:8px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.n b{display:block;font-size:30px;font-weight:900;line-height:1.02;font-variant-numeric:tabular-nums}
+.n span{font-size:13px;color:var(--mute)}
+.alert{font-size:13px;color:var(--warn);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.small{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.foot{margin-top:auto;display:grid;gap:1px}
+@media(min-width:420px){a.w{width:400px}.n b{font-size:34px}}
+</style>
+</head>
+<body>
+<!-- Datos: la tarea programada reemplaza solo este bloque JSON -->
+<script id="data" type="application/json">
+{"meta":840000,"terminados":170000,"entregados":154476,"ultimoLote":{"orden":106772,"producto":"PT94740","planificado":45000,"completado":45000},"yobel":{"archivo":"2026-12-18T14:06","pedidos24h":4},"alerta":"4 OF completas sin cerrar (vencidas)","actualizado":"2026-12-19T06:32"}
+</script>
+<a class="w" id="w" href="https://claude.ai/artifact/MMm2EvstuqdsjqbDVtJgsx" aria-label="Abrir tablero MINED 2026">
+  <div class="top"><h1>MINED 2026</h1><span class="pct" id="pct">–</span></div>
+  <div class="bar" role="progressbar" aria-label="Avance hacia 840,000" id="pb"><i id="fill" style="width:0"></i></div>
+  <div class="nums">
+    <div class="n"><b id="term">–</b><span>terminados</span></div>
+    <div class="n"><b id="entr">–</b><span>entregados MINED</span></div>
+  </div>
+  <div class="foot">
+    <div class="alert" id="alerta" hidden></div>
+    <p class="small" id="lote">–</p>
+    <p class="small" id="upd">–</p>
+  </div>
+</a>
+<script>
+{
+  const d = JSON.parse(document.getElementById('data').textContent);
+  const f = n => Number(n || 0).toLocaleString('en-US');
+  const $ = id => document.getElementById(id);
+  const p = d.meta ? d.terminados / d.meta * 100 : 0;
+  $('pct').textContent = p.toFixed(1) + '% de ' + f(d.meta);
+  $('fill').style.width = Math.min(100, p) + '%';
+  $('pb').setAttribute('aria-valuenow', p.toFixed(1));
+  $('term').textContent = f(d.terminados);
+  $('entr').textContent = f(d.entregados);
+  const l = d.ultimoLote || {};
+  $('lote').textContent = 'Último lote OF ' + l.orden + ' · ' + l.producto + ' · ' + f(l.completado) + '/' + f(l.planificado);
+  const hm = s => s ? s.slice(8,10) + '/' + s.slice(5,7) + ' ' + s.slice(11,16) : '–';
+  const y = d.yobel || {};
+  $('upd').textContent = 'Act. ' + hm(d.actualizado) + ' · Yobel ' + hm(y.archivo) + ' · ' + (y.pedidos24h ?? '–') + ' pedidos 24 h';
+  if (d.alerta) { $('alerta').hidden = false; $('alerta').textContent = '⚠ ' + d.alerta; }
+}
+</script>
+</body>
+</html>
